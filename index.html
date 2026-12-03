@@ -32,40 +32,55 @@
 <p>VizitPass, dijital kartvizit oluşturup paylaşmana ve tanıştığın kişilerin kartvizitlerini saklamana yarayan ücretsiz bir Android uygulamasıdır. Bu metin, uygulamanın hangi bilgileri nasıl işlediğini açıklar.</p>
 <h2>Kısaca</h2>
 <ul>
-  <li>VizitPass senden hiçbir veri toplamaz; kart ve kişi bilgilerin telefonundan gönderilmez.</li>
-  <li>Sunucumuz yok, hesap açman gerekmez.</li>
+  <li>Kart ve kişi bilgilerini biz okuyamayız; Tanıştıklarım listen telefonundan hiç gönderilmez.</li>
+  <li>Hesap açman gerekmez.</li>
   <li>VizitPass'te reklam, analitik, çökme raporu ya da takip aracı yoktur.</li>
-  <li>Tüm bilgilerin yalnız kendi telefonunda saklanır.</li>
+  <li>Kartların ve Tanıştıklarım listen kendi telefonunda saklanır.</li>
+  <li>Kısa bağlantı açıkken kartının şifreli kopyası VizitPass'in Cloudflare üzerindeki sunucusunda saklanır; şifreyi çözen anahtar yalnız paylaştığın bağlantıdadır — VizitPass ve Cloudflare kart bilgini okuyamaz. Kısa bağlantıyı kapatırsan uygulama kendi kartın için ağ isteği yapmaz (ayrıntı aşağıda).</li>
+  <li>VizitPass'in internet izni yalnız kısa bağlantı için kullanılır.</li>
   <li>Tarama ve QR okuma Google Play hizmetleriyle telefonunda yapılır; Google bu bileşenlerin kullanım ölçümlerini toplar (ayrıntı aşağıda).</li>
-  <li>VizitPass'in internet izni yoktur; uygulama internete bağlanamaz.</li>
 </ul>
 <h2>Telefonunda saklanan bilgiler</h2>
-<p>Kendi kartların (ad, ünvan, firma, telefon, e-posta, adres, bağlantılar, fotoğraf ve logo), Tanıştıklarım listesindeki kişiler, onların kartvizit fotoğrafları ve uygulama tercihlerin yalnız telefonundaki uygulama alanında saklanır. Bu bilgilere biz erişemeyiz.</p>
+<p>Kendi kartların (ad, ünvan, firma, telefon, e-posta, adres, bağlantılar, fotoğraf ve logo), Tanıştıklarım listesindeki kişiler, onların kartvizit fotoğrafları ve uygulama tercihlerin telefonundaki uygulama alanında saklanır. Bu bilgilere biz erişemeyiz. Kısa bağlantı açıkken sunucuya giden tek şey kartının şifreli kopyasıdır (aşağıda &quot;Kısa bağlantı&quot;).</p>
 <h2>İzinler ve telefon özellikleri</h2>
 <ul>
   <li><strong>Kamera:</strong> Fotoğraf çekmek için telefonun kendi kamera uygulaması açılır; VizitPass kamera izni istemez. Kartvizit taramada Google Play hizmetlerinin cihaz üstü belge tarayıcısı açılır; kartın kenarını o bulur ve kırpar, uygulamaya yalnız senin onayladığın sayfalar gelir.</li>
   <li><strong>Rehber:</strong> Bir kişiyi eklemek için telefonun kendi kişi seçicisi açılır; yalnız seçtiğin kişinin bilgileri uygulamaya gelir. Rehberine kaydetme de telefonun kendi ekranıyla yapılır. VizitPass rehberi okuma ya da yazma izni istemez.</li>
   <li><strong>NFC:</strong> Yalnız &quot;NFC'ye yaz&quot; ekranı açıkken, kartını bir NFC etiketine yazmak için kullanılır.</li>
+  <li><strong>İnternet:</strong> Yalnız kısa bağlantı için kullanılır: kartının şifreli kopyasını yüklemek, güncellemek ya da silmek ve başkasının kısa bağlantısını açmak. Uygulama başka hiçbir adrese bağlanmaz.</li>
 </ul>
 <h2>Kartvizit metninin okunması</h2>
-<p>Kartvizitteki yazıların okunması, QR kodların okunması ve kartvizit tarama, Google Play hizmetlerinin telefonunda çalışan bileşenleriyle (Google ML Kit) yapılır. Fotoğrafın, okunan metin ve kart bilgilerin Google'a gönderilmez. Bu bileşenleri Google Play hizmetleri yönetir: gereken okuma modelini ilk kullanımda internetten indirebilir ve Google, kendi koşullarına göre bu bileşenlerin çalışmasına dair ölçümleri toplar. Google'ın açıklamasına göre bu ölçümler telefonun markası, modeli ve Android sürümü, uygulamanın paket adı ve sürümü, cihaz ve kurulum tanımlayıcıları ile kullanım, performans ve hata bilgileridir; tanılama ve kullanım analizi için kullanılır, şifreli bağlantıyla gönderilir ve üçüncü taraflara aktarılmaz. VizitPass'in kendisinin internet izni yoktur. Paylaştığın .vcf dosyaları yalnız telefonunda okunur. Google ML Kit koşulları: https://developers.google.com/ml-kit/terms — toplanan verilerin listesi: https://developers.google.com/ml-kit/android-data-disclosure</p>
+<p>Kartvizitteki yazıların okunması, QR kodların okunması ve kartvizit tarama, Google Play hizmetlerinin telefonunda çalışan bileşenleriyle (Google ML Kit) yapılır. Fotoğrafın, okunan metin ve kart bilgilerin Google'a gönderilmez. Bu bileşenleri Google Play hizmetleri yönetir: gereken okuma modelini ilk kullanımda internetten indirebilir ve Google, kendi koşullarına göre bu bileşenlerin çalışmasına dair ölçümleri toplar. Google'ın açıklamasına göre bu ölçümler telefonun markası, modeli ve Android sürümü, uygulamanın paket adı ve sürümü, cihaz ve kurulum tanımlayıcıları ile kullanım, performans ve hata bilgileridir; tanılama ve kullanım analizi için kullanılır, şifreli bağlantıyla gönderilir ve üçüncü taraflara aktarılmaz. Bu ölçümler Google Play hizmetleri üzerinden gider; VizitPass'in kendi internet bağlantısı yalnız kısa bağlantı içindir. Paylaştığın .vcf dosyaları yalnız telefonunda okunur. Google ML Kit koşulları: https://developers.google.com/ml-kit/terms — toplanan verilerin listesi: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Android otomatik yedeklemesi</h2>
 <p>Telefonunun ayarlarında Google hesabına otomatik yedekleme açıksa Android, VizitPass verilerini (kartlar, kişiler, fotoğraflar) Google hesabındaki cihaz yedeğine ekleyebilir. Bu, telefonunun ve Google hesabının ayarıdır; VizitPass bu yedeğe erişmez. İstemiyorsan telefonunun yedekleme ayarından kapatabilirsin.</p>
 <h2>Senin başlattığın paylaşımlar</h2>
-<p>Kartını QR kodu, .vcf dosyası, kart görseli (PNG), baskı dosyası (PDF) ya da web kartı bağlantısı olarak paylaştığında ya da yedek dosyası oluşturduğunda, bu dosyalar senin seçtiğin uygulamaya (ör. mesajlaşma, e-posta, dosya yöneticisi) gider. Bundan sonrası o uygulamanın ve alıcının sorumluluğundadır. Yedek dosyasını şifreleyebilirsin; şifre hiçbir yerde saklanmaz.</p>
+<p>Kartını QR kodu, .vcf dosyası, kart görseli (PNG), baskı dosyası (PDF) ya da web kartı bağlantısı olarak paylaştığında ya da yedek dosyası oluşturduğunda, bu dosyalar senin seçtiğin uygulamaya (ör. mesajlaşma, e-posta, dosya yöneticisi) gider. Bundan sonrası o uygulamanın ve alıcının sorumluluğundadır. Yedek dosyasını şifreleyebilirsin; şifre hiçbir yerde saklanmaz. Yedek dosyası kısa bağlantılarının güncelleme anahtarlarını da içerir; dosyayı bulan biri bağlantılarını değiştiremesin diye yedeği şifrelemeni öneririz.</p>
 <h2>Web kartı</h2>
-<p>Paylaşırken &quot;Web kartı&quot;nı seçersen kartında paylaşıma açık bilgiler bir bağlantının içine yazılır (vizitpass.github.io/k/#…). Bu bağlantıyı alan herkes kartını görebilir.</p>
+<p>Paylaşırken &quot;Web kartı&quot;nı seçersen uygulaması olmayan biri de kartını tarayıcıda görebilir (vizitpass.github.io/k/#…). Bu bağlantıyı alan herkes kartını görebilir.</p>
 <ul>
-  <li>Bilgiler bağlantının # işaretinden sonraki kısmında taşınır; tarayıcılar bu kısmı sunucuya göndermez. Bağlantı hiçbir sunucuda saklanmaz.</li>
-  <li>Gönderilen bağlantı geri alınamaz ve güncellenmez; kartını değiştirirsen yeni bağlantı göndermen gerekir.</li>
+  <li>Kısa bağlantı açıkken bağlantı kısadır ve kartının sunucudaki şifreli kopyasını gösterir; ayrıntılar aşağıda &quot;Kısa bağlantı&quot; bölümünde.</li>
+  <li>Kısa bağlantı kapalıyken (ya da kısa bağlantı o an oluşturulamadığında) kartında paylaşıma açık bilgiler bağlantının # işaretinden sonraki kısmına yazılır; tarayıcılar bu kısmı sunucuya göndermez. Böyle bir bağlantı hiçbir sunucuda saklanmaz, geri alınamaz ve güncellenmez; kartını değiştirirsen yeni bağlantı göndermen gerekir.</li>
   <li>Sayfa GitHub Pages'te barınır. Sayfayı açan kişinin cihazı GitHub'a bağlanır; GitHub, IP adresi gibi teknik erişim kayıtlarını kendi gizlilik bildirimine göre işleyebilir (bağlantının # sonrası GitHub'a gitmez). GitHub Gizlilik Bildirimi: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</li>
-  <li>Sayfada hesap, çerez, analitik ya da reklam yoktur; sayfa başka bir kaynaktan hiçbir şey yüklemez.</li>
-  <li>VizitPass uygulaması yine internete bağlanmaz; bağlantıyı senin seçtiğin uygulama gönderir.</li>
+  <li>Sayfada hesap, çerez, analitik ya da reklam yoktur. Sayfa başka bir kaynaktan bir şey yüklemez; yalnız kısa bağlantıda kartın şifreli kopyasını VizitPass sunucusundan alır.</li>
+  <li>Bağlantıyı alıcıya senin seçtiğin uygulama gönderir.</li>
+</ul>
+<h2>Kısa bağlantı</h2>
+<p>Kısa bağlantı varsayılan olarak açıktır; Paylaş &gt; Web kartı ekranından kapatabilirsin.</p>
+<ul>
+  <li><strong>Nasıl çalışır:</strong> Kartının paylaşıma açık bilgileri telefonunda şifrelenir (AES-GCM) ve şifreli hâli VizitPass'in Cloudflare üzerindeki sunucusuna yüklenir. Şifreyi çözen anahtar yalnız paylaştığın bağlantının # işaretinden sonraki kısmındadır; uygulama ve tarayıcı bu kısmı sunucuya göndermez. Bu yüzden VizitPass ve Cloudflare kart bilgini okuyamaz. Bağlantıyı alan herkes kartının güncel hâlini görür.</li>
+  <li><strong>Sunucuda saklananlar:</strong> kartının şifreli kopyası, güncelleme anahtarının özeti (anahtarın kendisi değil) ve son yükleme günü.</li>
+  <li><strong>Sunucuda saklanmayanlar:</strong> şifreyi çözen anahtar; adın, telefonun ya da başka bir kart bilgisinin şifresiz hâli; IP adresin. VizitPass sunucusu IP adresini kaydetmez ve sunucunun istek kayıtları (Workers Logs) kapalıdır.</li>
+  <li><strong>Ne zaman gönderilir:</strong> Kart içeriğin değiştiyse paylaşırken (Paylaş, QR, kart görseli, NFC, baskı); içerik aynıysa yeniden gönderilmez. Kopya yılda bir kez, uygulamayı açtığında yenilenir.</li>
+  <li><strong>Ne kadar saklanır:</strong> Son yüklemeden 24 ay sonra sunucudan kendiliğinden silinir.</li>
+  <li><strong>Nasıl silinir:</strong> Kısa bağlantıyı kapatırken sunucudaki kopyaların silinmesi sorulur. Kartı silince o kartın kopyası silinir. Ayarlar &gt; Tüm kısa bağlantıları kapat ile hepsi silinir. İnternet yoksa silme, internete bağlanınca gönderilir. Uygulamayı kaldırmadan önce kısa bağlantıları kapatmanı öneririz; kaldırdıktan sonra silmek istersen bağlantıyı vizitpass.destek@gmail.com adresine gönder, kopyayı sunucudan sileriz.</li>
+  <li><strong>Başkasının kısa bağlantısı:</strong> Başkasının kısa bağlantı QR'ını VizitPass ile okutunca ya da açınca sunucuya yalnız bağlantının kimliği gönderilir (anahtar gönderilmez); kart telefonunda çözülür. Bu, kısa bağlantı ayarından bağımsızdır.</li>
+  <li><strong>Cloudflare:</strong> Uygulama ya da kartını açan tarayıcı sunucuya bağlandığında Cloudflare, IP adresi gibi bağlantı verilerini hizmeti sağlamak ve güvenliği için kendi gizlilik politikasına göre işler. Cloudflare Gizlilik Politikası: https://www.cloudflare.com/privacypolicy/</li>
+  <li><strong>Konum:</strong> Cloudflare'in sunucuları dünyanın birçok ülkesindedir; şifreli kopya ve bağlantı verileri Türkiye dışındaki sunucularda işlenebilir ve saklanabilir.</li>
 </ul>
 <h2>Başkalarının bilgileri</h2>
 <p>Tanıştıklarım listesine eklediğin kişilerin bilgileri yalnız senin telefonunda durur. Bu bilgileri hangi amaçla sakladığın ve kiminle paylaştığın senin sorumluluğundadır.</p>
 <h2>Bilgilerini silme</h2>
-<p>Bir kartı ya da kişiyi uygulamanın içinden silebilirsin. Uygulamayı kaldırdığında telefonundaki tüm VizitPass verileri silinir (oluşturduğun yedek dosyaları ve Google hesabındaki cihaz yedeği hariç).</p>
+<p>Bir kartı ya da kişiyi uygulamanın içinden silebilirsin; kartı silince kısa bağlantı kopyası da sunucudan silinir. Ayarlar &gt; Tüm kısa bağlantıları kapat ile sunucudaki tüm şifreli kopyaların silinir. Uygulamayı kaldırdığında telefonundaki tüm VizitPass verileri silinir (oluşturduğun yedek dosyaları ve Google hesabındaki cihaz yedeği hariç); sunucudaki şifreli kopyalar ise son yüklemeden 24 ay sonra silinir ya da destek adresine bağlantıyı gönderirsen daha önce silinir.</p>
 <h2>Çocuklar</h2>
 <p>VizitPass çocuklara yönelik değildir ve kimseden bilerek bilgi toplamaz.</p>
 <h2>Değişiklikler</h2>

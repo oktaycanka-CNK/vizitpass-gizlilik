@@ -32,40 +32,55 @@
 <p>VizitPass is a free Android app for creating and sharing a digital business card and for keeping the business cards of people you meet. This policy explains what information the app handles and how.</p>
 <h2>In short</h2>
 <ul>
-  <li>VizitPass does not collect any data from you; your cards and contacts are never sent from your phone.</li>
-  <li>There is no server and no account.</li>
+  <li>We cannot read your cards or contacts; your Contacts list is never sent from your phone.</li>
+  <li>No account is needed.</li>
   <li>VizitPass contains no advertising, analytics, crash reporting or tracking tools.</li>
-  <li>All of your information is stored only on your own phone.</li>
+  <li>Your cards and your Contacts list are stored on your own phone.</li>
+  <li>While short links are on, an encrypted copy of your card is stored on VizitPass's server at Cloudflare; the key that decrypts it is only in the link you share — neither VizitPass nor Cloudflare can read your card. If you turn short links off, the app makes no network requests for your own card (details below).</li>
+  <li>VizitPass uses its internet permission only for short links.</li>
   <li>Scanning and QR reading are done on your phone by Google Play services; Google collects usage metrics for these components (details below).</li>
-  <li>VizitPass has no internet permission; the app cannot connect to the internet.</li>
 </ul>
 <h2>Information stored on your phone</h2>
-<p>Your own cards (name, job title, company, phone, email, address, links, photo and logo), the people in your Contacts list, photos of their business cards and your app preferences are stored only in the app's storage on your phone. We cannot access this information.</p>
+<p>Your own cards (name, job title, company, phone, email, address, links, photo and logo), the people in your Contacts list, photos of their business cards and your app preferences are stored in the app's storage on your phone. We cannot access this information. While short links are on, the only thing sent to the server is the encrypted copy of your card (see &quot;Short link&quot; below).</p>
 <h2>Permissions and phone features</h2>
 <ul>
   <li><strong>Camera:</strong> To take a photo, your phone's own camera app is opened; VizitPass does not ask for camera permission. To scan a business card, the on-device document scanner of Google Play services is opened; it finds and crops the card's edges, and only the pages you confirm are passed to the app.</li>
   <li><strong>Contacts:</strong> To add a person, your phone's own contact picker is opened; only the contact you choose is passed to the app. Saving to your contacts is also done with your phone's own screen. VizitPass does not ask for permission to read or write your contacts.</li>
   <li><strong>NFC:</strong> Used only while the &quot;Write to NFC&quot; screen is open, to write your card to an NFC tag.</li>
+  <li><strong>Internet:</strong> Used only for short links: to upload, update or delete the encrypted copy of your card and to open someone else's short link. The app connects to no other address.</li>
 </ul>
 <h2>Reading business card text</h2>
-<p>Reading the text on business cards, reading QR codes and scanning business cards are done by components of Google Play services running on your phone (Google ML Kit). Your photo, the text that is read and your card details are not sent to Google. These components are managed by Google Play services: they may download the required reading model from the internet on first use, and Google collects metrics about how these components work under its own terms. According to Google, these metrics are your phone's manufacturer, model and Android version, the app's package name and version, device and installation identifiers, and usage, performance and error information; they are used for diagnostics and usage analytics, sent over an encrypted connection and not transferred to third parties. VizitPass itself has no internet permission. .vcf files you share with VizitPass are read only on your phone. Google ML Kit terms: https://developers.google.com/ml-kit/terms — list of collected data: https://developers.google.com/ml-kit/android-data-disclosure</p>
+<p>Reading the text on business cards, reading QR codes and scanning business cards are done by components of Google Play services running on your phone (Google ML Kit). Your photo, the text that is read and your card details are not sent to Google. These components are managed by Google Play services: they may download the required reading model from the internet on first use, and Google collects metrics about how these components work under its own terms. According to Google, these metrics are your phone's manufacturer, model and Android version, the app's package name and version, device and installation identifiers, and usage, performance and error information; they are used for diagnostics and usage analytics, sent over an encrypted connection and not transferred to third parties. These metrics go through Google Play services; VizitPass's own internet connection is only for short links. .vcf files you share with VizitPass are read only on your phone. Google ML Kit terms: https://developers.google.com/ml-kit/terms — list of collected data: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Android automatic backup</h2>
 <p>If automatic backup to your Google Account is turned on in your phone settings, Android may include VizitPass data (cards, contacts, photos) in your device backup in your Google Account. This is a setting of your phone and Google Account; VizitPass does not access that backup. You can turn it off in your phone's backup settings.</p>
 <h2>Sharing you start</h2>
-<p>When you share your card as a QR code, a .vcf file, a card image (PNG), a print file (PDF) or a web card link, or create a backup file, those files go to the app you choose (for example messaging, email or a file manager). From then on, that app and the recipient are responsible for them. You can encrypt the backup file; the password is not stored anywhere.</p>
+<p>When you share your card as a QR code, a .vcf file, a card image (PNG), a print file (PDF) or a web card link, or create a backup file, those files go to the app you choose (for example messaging, email or a file manager). From then on, that app and the recipient are responsible for them. You can encrypt the backup file; the password is not stored anywhere. The backup file also contains the update keys of your short links; we recommend encrypting it so that someone who finds the file cannot change your links.</p>
 <h2>Web card</h2>
-<p>If you choose &quot;Web card&quot; when sharing, the details on your card that are shown when sharing are written into a link (vizitpass.github.io/k/#…). Anyone who receives the link can see your card.</p>
+<p>If you choose &quot;Web card&quot; when sharing, people without the app can also see your card in a browser (vizitpass.github.io/k/#…). Anyone who receives the link can see your card.</p>
 <ul>
-  <li>The details travel in the part of the link after the # sign; browsers do not send that part to the server. The link is not stored on any server.</li>
-  <li>A link you have sent cannot be taken back or updated; if you change your card, you need to send a new link.</li>
+  <li>While short links are on, the link is short and shows the encrypted copy of your card on the server; see &quot;Short link&quot; below.</li>
+  <li>While short links are off (or when a short link cannot be created at that moment), the details on your card that are shown when sharing are written into the part of the link after the # sign; browsers do not send that part to the server. Such a link is not stored on any server, cannot be taken back and is not updated; if you change your card, you need to send a new link.</li>
   <li>The page is hosted on GitHub Pages. The device of whoever opens the page connects to GitHub; GitHub may process technical access logs such as the IP address under its own privacy statement (the part of the link after # is not sent to GitHub). GitHub Privacy Statement: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</li>
-  <li>The page has no account, cookies, analytics or ads, and loads nothing from any other source.</li>
-  <li>The VizitPass app still does not connect to the internet; the link is sent by the app you choose.</li>
+  <li>The page has no account, cookies, analytics or ads. It loads nothing from any other source; only for a short link does it fetch the encrypted copy of the card from the VizitPass server.</li>
+  <li>The link is sent to the recipient by the app you choose.</li>
+</ul>
+<h2>Short link</h2>
+<p>Short links are on by default; you can turn them off on the Share &gt; Web card screen.</p>
+<ul>
+  <li><strong>How it works:</strong> The details on your card that are shown when sharing are encrypted on your phone (AES-GCM) and the encrypted copy is uploaded to VizitPass's server at Cloudflare. The key that decrypts it is only in the part of the link you share after the # sign; the app and browsers do not send that part to the server. That is why neither VizitPass nor Cloudflare can read your card. Anyone who receives the link sees the current version of your card.</li>
+  <li><strong>Stored on the server:</strong> the encrypted copy of your card, a hash of the update key (not the key itself) and the day of the last upload.</li>
+  <li><strong>Not stored on the server:</strong> the key that decrypts the card; your name, phone number or any other card detail in readable form; your IP address. The VizitPass server does not record IP addresses and its request logs (Workers Logs) are turned off.</li>
+  <li><strong>When it is sent:</strong> When you share (Share, QR, card image, NFC, print) and your card has changed; if nothing changed, it is not sent again. Once a year the copy is renewed when you open the app.</li>
+  <li><strong>How long it is kept:</strong> It is deleted from the server automatically 24 months after the last upload.</li>
+  <li><strong>How to delete it:</strong> When you turn short links off, you are asked whether the copies on the server should be deleted. Deleting a card deletes that card's copy. Settings &gt; Turn off all short links deletes all of them. Without internet, the deletion is sent once you are online again. We recommend turning short links off before uninstalling the app; if you want a copy deleted after uninstalling, send the link to vizitpass.destek@gmail.com and we will delete it from the server.</li>
+  <li><strong>Someone else's short link:</strong> When you scan or open someone else's short link QR with VizitPass, only the link's ID is sent to the server (not the key); the card is decrypted on your phone. This does not depend on the short link setting.</li>
+  <li><strong>Cloudflare:</strong> When the app or the browser that opens your card connects to the server, Cloudflare processes connection data such as the IP address to provide the service and for security, under its own privacy policy. Cloudflare Privacy Policy: https://www.cloudflare.com/privacypolicy/</li>
+  <li><strong>Location:</strong> Cloudflare has servers in many countries; the encrypted copy and connection data may be processed and stored on servers outside Türkiye.</li>
 </ul>
 <h2>Other people's information</h2>
 <p>The information of people you add to your Contacts list stays only on your phone. You are responsible for why you keep it and with whom you share it.</p>
 <h2>Deleting your information</h2>
-<p>You can delete a card or a person inside the app. Uninstalling the app deletes all VizitPass data on your phone (except backup files you created and the device backup in your Google Account).</p>
+<p>You can delete a card or a person inside the app; deleting a card also deletes its short link copy from the server. Settings &gt; Turn off all short links deletes all encrypted copies on the server. Uninstalling the app deletes all VizitPass data on your phone (except backup files you created and the device backup in your Google Account); encrypted copies on the server are deleted 24 months after the last upload, or earlier if you send the link to the support address.</p>
 <h2>Children</h2>
 <p>VizitPass is not directed to children and does not knowingly collect information from anyone.</p>
 <h2>Changes</h2>
