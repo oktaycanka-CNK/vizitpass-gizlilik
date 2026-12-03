@@ -32,11 +32,12 @@
 <p>VizitPass is a free Android app for creating and sharing a digital business card and for keeping the business cards of people you meet. This policy explains what information the app handles and how.</p>
 <h2>In short</h2>
 <ul>
-  <li>VizitPass does not collect any data from you and does not send anything anywhere.</li>
+  <li>VizitPass does not collect any data from you; your cards and contacts are never sent from your phone.</li>
   <li>There is no server and no account.</li>
-  <li>No advertising, analytics, crash reporting or tracking tools are used.</li>
+  <li>VizitPass contains no advertising, analytics, crash reporting or tracking tools.</li>
   <li>All of your information is stored only on your own phone.</li>
-  <li>The app has no internet permission; it cannot connect to the internet.</li>
+  <li>Scanning and QR reading are done on your phone by Google Play services; Google collects usage metrics for these components (details below).</li>
+  <li>VizitPass has no internet permission; the app cannot connect to the internet.</li>
 </ul>
 <h2>Information stored on your phone</h2>
 <p>Your own cards (name, job title, company, phone, email, address, links, photo and logo), the people in your Contacts list, photos of their business cards and your app preferences are stored only in the app's storage on your phone. We cannot access this information.</p>
@@ -47,7 +48,7 @@
   <li><strong>NFC:</strong> Used only while the &quot;Write to NFC&quot; screen is open, to write your card to an NFC tag.</li>
 </ul>
 <h2>Reading business card text</h2>
-<p>The text on a business card you scan is read by the Google ML Kit text recognition component running on your phone. The photo and the text never leave your phone. Google ML Kit is designed so that it may collect usage information under its own terms; however, because VizitPass has no internet permission, such information cannot be sent from your phone. QR codes are read on your phone by the on-device scanner of Google Play services; the image is not sent out of the app. .vcf files you share with VizitPass are read only on your phone.</p>
+<p>Reading the text on business cards, reading QR codes and scanning business cards are done by components of Google Play services running on your phone (Google ML Kit). Your photo, the text that is read and your card details are not sent to Google. These components are managed by Google Play services: they may download the required reading model from the internet on first use, and Google collects metrics about how these components work under its own terms. According to Google, these metrics are your phone's manufacturer, model and Android version, the app's package name and version, device and installation identifiers, and usage, performance and error information; they are used for diagnostics and usage analytics, sent over an encrypted connection and not transferred to third parties. VizitPass itself has no internet permission. .vcf files you share with VizitPass are read only on your phone. Google ML Kit terms: https://developers.google.com/ml-kit/terms — list of collected data: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Android automatic backup</h2>
 <p>If automatic backup to your Google Account is turned on in your phone settings, Android may include VizitPass data (cards, contacts, photos) in your device backup in your Google Account. This is a setting of your phone and Google Account; VizitPass does not access that backup. You can turn it off in your phone's backup settings.</p>
 <h2>Sharing you start</h2>

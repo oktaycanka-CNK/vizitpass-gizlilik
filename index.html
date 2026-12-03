@@ -32,11 +32,12 @@
 <p>VizitPass, dijital kartvizit oluşturup paylaşmana ve tanıştığın kişilerin kartvizitlerini saklamana yarayan ücretsiz bir Android uygulamasıdır. Bu metin, uygulamanın hangi bilgileri nasıl işlediğini açıklar.</p>
 <h2>Kısaca</h2>
 <ul>
-  <li>VizitPass senden hiçbir veri toplamaz ve hiçbir yere göndermez.</li>
+  <li>VizitPass senden hiçbir veri toplamaz; kart ve kişi bilgilerin telefonundan gönderilmez.</li>
   <li>Sunucumuz yok, hesap açman gerekmez.</li>
-  <li>Reklam, analitik, çökme raporu ya da takip araçları kullanılmaz.</li>
+  <li>VizitPass'te reklam, analitik, çökme raporu ya da takip aracı yoktur.</li>
   <li>Tüm bilgilerin yalnız kendi telefonunda saklanır.</li>
-  <li>Uygulamanın internet izni yoktur; internete bağlanamaz.</li>
+  <li>Tarama ve QR okuma Google Play hizmetleriyle telefonunda yapılır; Google bu bileşenlerin kullanım ölçümlerini toplar (ayrıntı aşağıda).</li>
+  <li>VizitPass'in internet izni yoktur; uygulama internete bağlanamaz.</li>
 </ul>
 <h2>Telefonunda saklanan bilgiler</h2>
 <p>Kendi kartların (ad, ünvan, firma, telefon, e-posta, adres, bağlantılar, fotoğraf ve logo), Tanıştıklarım listesindeki kişiler, onların kartvizit fotoğrafları ve uygulama tercihlerin yalnız telefonundaki uygulama alanında saklanır. Bu bilgilere biz erişemeyiz.</p>
@@ -47,7 +48,7 @@
   <li><strong>NFC:</strong> Yalnız &quot;NFC'ye yaz&quot; ekranı açıkken, kartını bir NFC etiketine yazmak için kullanılır.</li>
 </ul>
 <h2>Kartvizit metninin okunması</h2>
-<p>Taradığın kartvizitteki yazılar, telefonun içinde çalışan Google ML Kit metin tanıma bileşeniyle okunur. Fotoğraf ve metin telefondan çıkmaz. Google ML Kit, kendi koşullarına göre kullanım bilgisi toplayabilecek şekilde tasarlanmıştır; ancak VizitPass'in internet izni olmadığı için bu bilgiler telefondan gönderilemez. QR kodları Google Play hizmetlerinin cihaz üstü tarayıcısıyla telefonunda okunur; görüntü uygulamadan dışarı gönderilmez. Paylaştığın .vcf dosyaları yalnız telefonunda okunur.</p>
+<p>Kartvizitteki yazıların okunması, QR kodların okunması ve kartvizit tarama, Google Play hizmetlerinin telefonunda çalışan bileşenleriyle (Google ML Kit) yapılır. Fotoğrafın, okunan metin ve kart bilgilerin Google'a gönderilmez. Bu bileşenleri Google Play hizmetleri yönetir: gereken okuma modelini ilk kullanımda internetten indirebilir ve Google, kendi koşullarına göre bu bileşenlerin çalışmasına dair ölçümleri toplar. Google'ın açıklamasına göre bu ölçümler telefonun markası, modeli ve Android sürümü, uygulamanın paket adı ve sürümü, cihaz ve kurulum tanımlayıcıları ile kullanım, performans ve hata bilgileridir; tanılama ve kullanım analizi için kullanılır, şifreli bağlantıyla gönderilir ve üçüncü taraflara aktarılmaz. VizitPass'in kendisinin internet izni yoktur. Paylaştığın .vcf dosyaları yalnız telefonunda okunur. Google ML Kit koşulları: https://developers.google.com/ml-kit/terms — toplanan verilerin listesi: https://developers.google.com/ml-kit/android-data-disclosure</p>
 <h2>Android otomatik yedeklemesi</h2>
 <p>Telefonunun ayarlarında Google hesabına otomatik yedekleme açıksa Android, VizitPass verilerini (kartlar, kişiler, fotoğraflar) Google hesabındaki cihaz yedeğine ekleyebilir. Bu, telefonunun ve Google hesabının ayarıdır; VizitPass bu yedeğe erişmez. İstemiyorsan telefonunun yedekleme ayarından kapatabilirsin.</p>
 <h2>Senin başlattığın paylaşımlar</h2>
